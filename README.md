@@ -1,43 +1,76 @@
-# File-Course-Organizer
-"Windows file automation utility built with Python &amp; Tkinter. Features recursive directory flattening, regex-based string cleaning, and support for long file paths."
+# 📂 File Course Organizer
 
-"Downloading video courses often results in a messy folder structure with deep subfolders, redundant filenames (e.g., 001_001_Intro.mp4), and clutter files like .srt and Thumbs.db.
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows)
+![Language](https://img.shields.io/badge/Language-Python-3776AB?style=flat-square&logo=python)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-File Course Organizer solves this by automating the cleanup process. It recursively extracts files from subfolders ('flattening'), intelligently renames them to remove clutter while preserving the correct order, and deletes temporary system files.
+**Created by [Albin Sajeev](https://github.com/albinsajeev)**
 
-Built effectively for students and professionals who want to turn a messy download folder into a clean, watchable playlist in one click."
+> **Turn messy course downloads into a clean, watchable playlist in one click.**
 
-\# File Course Organizer
+---
 
+## 🧐 The Problem
+Downloading video courses often results in a nightmare folder structure:
+* Deeply nested subfolders (e.g., `Module 1 > Part A > Video`).
+* Redundant, messy filenames (e.g., `001_001_Intro_Final_v2.mp4`).
+* Clutter files like `.srt` subtitles, `.txt`, and `Thumbs.db` garbage.
+* **Windows Path Errors:** Files often fail to copy/move because the path length exceeds 260 characters.
 
-\*\*Created by Albin Sajeev\*\*
+## 💡 The Solution
+**File Course Organizer** is a Windows automation utility that recursively flattens directory structures, intelligently sanitizes filenames using Regex, and re-sequences files for perfect playback order. It even handles the Windows Long Path limitation automatically.
 
+---
 
-A smart Windows utility to organize downloaded video courses. It flattens messy subfolders, cleans filenames, and sequences videos (1.mp4, 2.mp4...) automatically.
+## 🚀 Key Features
 
+### 1. Smart Flattening
+Recursively extracts video files from deep inside subfolders and moves them to the main directory.
 
-\## 📥 Download
+### 2. Intelligent Renaming
+Instead of just moving files, it cleans them.
+* **Before:** `001_001_Introduction to Python (1080p).mp4`
+* **After:** `001_Introduction to Python.mp4`
+* *Ensures videos play in the correct order (1, 2, 3...) using natural sorting.*
 
-\[Download the latest App (v1.0)](https://github.com/albinsajeev/File-Course-Organizer/releases)
+### 3. System Cleanup
+Automatically detects and removes non-essential files:
+* Subtitle files (`.srt`, `.vtt`)
+* System junk (`Thumbs.db`, `desktop.ini`)
 
+### 4. Long Path Support
+Built with the Windows `\\?\` prefix logic to bypass the standard 260-character file path limit, preventing crash errors on deep folder structures.
 
-\## 🚀 Features
+### 5. Visual Dashboard
+Includes a GUI with a real-time progress bar and status log, so you know exactly what the script is doing.
 
-\* \*\*Subfolder Flattening:\*\* Moves files from deep subfolders to the main folder.
+---
 
-\* \*\*Smart Renaming:\*\* Renames "001\_001\_Intro" to "001\_Intro".
+## 📥 Download
+[**Download the latest App (v1.0)**](https://github.com/albinsajeev/File-Course-Organizer/releases)
 
-\* \*\*System Cleanup:\*\* Deletes .srt, .vtt, and Thumbs.db files.
+*No installation required. Portable `.exe` file.*
 
-\* \*\*Visual Interface:\*\* Includes a progress bar and status log.
+---
 
+## 🛠 How to Use
+1.  **Download** and run `File Course Organizer.exe`.
+    * *Note: If you see a "Windows protected your PC" warning, click "More Info" -> "Run Anyway". (This is normal for open-source apps).*
+2.  Click **"Select Course Folder"**.
+3.  Choose the main folder containing the messy subfolders.
+4.  Watch the progress bar as it cleans and organizes your files!
 
-\## 🛠 Build Instructions
+---
 
-To run from source:
+## 👨‍💻 For Developers (Build from Source)
+If you want to modify the code or build it yourself:
 
 ```bash
-
+# 1. Install PyInstaller
 pip install pyinstaller
 
-python -m PyInstaller --onefile --noconsole --name "File Course Organizer" course\_organizer.py
+# 2. Clone the repository
+git clone [https://github.com/albinsajeev/File-Course-Organizer.git](https://github.com/albinsajeev/File-Course-Organizer.git)
+
+# 3. Build the .exe
+python -m PyInstaller --onefile --noconsole --name "File Course Organizer" course_organizer.py
